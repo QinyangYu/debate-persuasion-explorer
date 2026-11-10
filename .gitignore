@@ -28,3 +28,6 @@ tmp/
 # Optional sentence-embedding outputs (regenerate with training/embeddings.py)
 training/data/background_embeddings.json.gz
 backend/model/test_embeddings.json
+
+# HW3 model weights (regenerate with python -m training.hw3_experiments)
+outputs/hw3/models/
