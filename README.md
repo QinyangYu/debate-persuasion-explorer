@@ -113,7 +113,7 @@ An upload is one JSON object that describes one debate:
 **Validation:**
 
 - The file may be at most 5 MB, with at most 2,000 voters, 20 rounds, and 500,000 characters of argument text.
-- An invalid file is rejected with a list of every problem.
+- An invalid file is rejected with a list of the problems found.
 - A valid file can still produce warnings, for example an unknown category, an unknown issue name, or a voter without a profile.
 - Uploads are kept in server memory only (the last 50) and are never written to disk.
 
@@ -152,7 +152,7 @@ The 188 HW2 input features are:
 - 64 hashed argument-text features;
 - the voter's profile and activity;
 - debater strength;
-- the voter's stances on the 48 Debate.org "big issues" (+1 Pro, −1 Con, 0 unanswered);
+- the voter's stances on the 48 Debate.org "big issues" (+1 Pro, −1 Con, 0 undecided or unanswered);
 - six belief features.
 
 The three networks differ **only in how they measure belief similarity** between the voter `v` and the two debaters: the one the voter backed before the debate (`same`) and the opponent (`opp`).
@@ -178,11 +178,11 @@ The three learned values are added to the 188 features. Because the encoder sees
 **Masked-stance pretraining.** Before the encoder sees any Switch label, it learns from people's stances alone:
 
 1. The data are the 7,342 distinct stance vectors of training-split voters and debaters who answered at least four issues.
-2. In each vector, 30% of the answered issues are hidden.
+2. In each vector, every answered issue is hidden with probability 0.3 (at least one per vector).
 3. A linear decoder predicts the hidden stances from `E`'s embedding, with binary cross-entropy on the hidden issues only.
 4. Training runs for 40 epochs.
 
-**Check:** on 547 people from the validation split who were not in the pretraining data, the encoder recovers **77.2%** of the hidden stances. A per-issue majority guess recovers 65.7%.
+**Check:** on the 547 distinct validation-split stance vectors that do not occur in the pretraining data, the encoder recovers **77.2%** of the hidden stances. A per-issue majority guess recovers 65.7%.
 
 We trained three HW4 variants:
 
