@@ -318,6 +318,53 @@ footer { display: flex; justify-content: space-between; margin-left: 340px; padd
 .page-state { min-height: 100vh; display: grid; place-items: center; color: var(--ink-soft); }
 .page-state.error { color: var(--con); }
 
+/* HW4: debate upload */
+.upload-box { margin-bottom: 12px; padding: 9px; border: 1px dashed #b9c4c2; border-radius: 6px; background: #fbfaf6; }
+.upload-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.upload-actions a { color: var(--ink-soft); font-size: 10px; font-weight: 700; }
+.upload-button { position: relative; display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 5px; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+.upload-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload-button.disabled { background: #9aa8ad; cursor: not-allowed; }
+.upload-button.disabled input { cursor: not-allowed; }
+.upload-message { margin: 7px 0 0; font-size: 10px; line-height: 1.4; color: #72858d; }
+.upload-message.ok { color: #176b55; }
+.upload-message.error { color: var(--con); font-weight: 700; }
+.upload-problems, .upload-warnings { margin: 5px 0 0; padding-left: 15px; font-size: 9.5px; line-height: 1.4; }
+.upload-problems { color: #a33a35; }
+.upload-warnings { color: #8f641d; }
+.debate-row-category em.uploaded { background: #dbe8f3; color: #29597a; }
+
+/* HW4: three models side by side */
+.prediction-check.pending { color: #72858d; background: #f2f3ef; }
+.model-rows-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 12px; font-size: 9px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .6px; }
+.model-rows-title small { color: #7d8c92; font-size: 8px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.model-rows { display: grid; gap: 5px; margin-top: 6px; }
+.model-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(50px, 1fr) 38px 46px; align-items: center; gap: 7px; padding: 5px 6px; border-radius: 4px; background: #f3f5f2; font-size: 9.5px; }
+.model-row.primary { background: #fff4dc; }
+.model-name { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.model-name b { color: #b5791d; }
+.model-bar { position: relative; height: 6px; border-radius: 6px; background: #e1e4df; }
+.model-bar i { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
+.model-bar em { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; background: var(--ink); }
+.model-probability { text-align: right; font-weight: 700; color: var(--ink); }
+.model-call { font-weight: 700; }
+.model-call.switch { color: var(--con); }
+.model-call.stay { color: var(--pro); }
+.model-call i { font-style: normal; }
+.model-call i.correct { color: #176b55; }
+.model-call i.incorrect { color: #a33a35; }
+
+/* HW4: model comparison table */
+.model-comparison { padding: 18px; }
+.comparison-scroll { overflow-x: auto; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.comparison-table th { padding: 7px 8px; border-bottom: 1px solid var(--line); color: #60747c; font-size: 9px; font-weight: 700; letter-spacing: .5px; text-align: left; text-transform: uppercase; white-space: nowrap; cursor: help; }
+.comparison-table td { padding: 8px; border-bottom: 1px solid #ebe8e1; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.comparison-table tr.primary td { background: #fff8e8; font-weight: 700; }
+.comparison-table td b { color: #b5791d; }
+.comparison-table small { color: #7d8c92; font-weight: 500; }
+.comparison-note { margin: 10px 0 0; color: #60747c; font-size: 10px; line-height: 1.5; }
+
 @media (max-width: 1150px) {
   .dashboard { grid-template-columns: 260px minmax(0, 1fr); padding-left: 12px; padding-right: 12px; }
   .research-question { display: none; }

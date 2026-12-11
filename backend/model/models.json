@@ -1,0 +1,31 @@
+{
+  "primary": "hw3_global_attention",
+  "selection_rule": "The primary model has the highest mean validation Switch PR-AUC over five seeds; each exported model is its variant's seed with the highest validation PR-AUC.",
+  "validation_pr_auc_means": {
+    "hw2_mlp": 0.2985,
+    "hw3_global_attention": 0.3011,
+    "siamese": 0.2853,
+    "siamese_pretrained": 0.2804,
+    "siamese_frozen": 0.2943
+  },
+  "models": [
+    {
+      "key": "hw2_mlp",
+      "label": "HW2 MLP (baseline)",
+      "variant": "hw2_mlp",
+      "file": "transition_mlp.pt"
+    },
+    {
+      "key": "hw3_global_attention",
+      "label": "HW3 global issue attention",
+      "variant": "hw3_global_attention",
+      "file": "hw3_global_attention.pt"
+    },
+    {
+      "key": "siamese_belief",
+      "label": "HW4 Siamese belief encoder (pretrained, frozen)",
+      "variant": "siamese_frozen",
+      "file": "siamese_belief.pt"
+    }
+  ]
+}

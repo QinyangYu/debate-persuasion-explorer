@@ -2,11 +2,36 @@ import { useEffect, useMemo, useState } from 'react'
 import DebateGraph from './components/DebateGraph'
 import DebateList from './components/DebateList'
 import DetailPanel from './components/DetailPanel'
+import ModelComparison from './components/ModelComparison'
 import RoundViewer from './components/RoundViewer'
 import SummaryStrip from './components/SummaryStrip'
 import TrainingLab from './components/TrainingLab'
+import UploadPanel from './components/UploadPanel'
 
 const API = '/api'
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+
+function uploadErrorDetail(body) {
+  const detail = body?.detail
+  if (detail?.problems) return { message: detail.message, problems: detail.problems }
+  if (Array.isArray(detail)) return { message: 'The file is not a valid debate.', problems: detail.map((item) => item.msg) }
+  return { message: typeof detail === 'string' ? detail : 'Upload failed.', problems: [] }
+}
+
+function indexEntry(debate) {
+  return {
+    id: debate.id,
+    title: debate.title,
+    category: debate.category,
+    participants: debate.participants,
+    start_date: debate.start_date,
+    total_votes: debate.summary.total_votes,
+    valid_transitions: debate.summary.valid_transitions,
+    switchers: debate.summary.switchers,
+    switch_rate: debate.summary.switch_rate,
+    uploaded: true,
+  }
+}
 
 function sortIndex(items, sortBy) {
   return [...items].sort((a, b) => {
@@ -36,6 +61,8 @@ export default function App() {
   const [predictionLoading, setPredictionLoading] = useState(false)
   const [predictionError, setPredictionError] = useState('')
   const [modelVersion, setModelVersion] = useState(0)
+  const [uploads, setUploads] = useState({})
+  const [uploadState, setUploadState] = useState({})
 
   useEffect(() => {
     fetch('/data/debates_index.json')
@@ -61,13 +88,17 @@ export default function App() {
     if (!activeId) return
     setDebate(null)
     setSelectedVoter(null)
-    fetch(`/data/debates/${activeId}.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error('Could not load the selected debate.')
-        return response.json()
-      })
-      .then(setDebate)
-      .catch((reason) => setError(reason.message))
+    if (uploads[activeId]) {
+      setDebate(uploads[activeId])
+    } else {
+      fetch(`/data/debates/${activeId}.json`)
+        .then((response) => {
+          if (!response.ok) throw new Error('Could not load the selected debate.')
+          return response.json()
+        })
+        .then(setDebate)
+        .catch((reason) => setError(reason.message))
+    }
 
     const local = JSON.parse(localStorage.getItem(`dpe:${activeId}`) || '{}')
     setAnnotations(local)
@@ -82,13 +113,20 @@ export default function App() {
         setBackendOnline(true)
       })
       .catch(() => setBackendOnline(false))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId])
 
   useEffect(() => {
     setPrediction(null)
     setPredictionError('')
-    // The model only covers strict PRO/CON -> PRO/CON transitions; ties and unknowns are out of scope.
-    if (!selectedVoter?.is_valid_transition || !activeId || !backendOnline) {
+    // The models cover strict PRO/CON -> PRO/CON transitions (ties and unknowns are out of scope),
+    // plus uploaded voters whose after stance is not recorded yet.
+    const predictable = selectedVoter?.predictable ?? selectedVoter?.is_valid_transition
+    // Right after a debate switch, the previous debate's voter is still selected for one render.
+    // The graph passes a positioned copy of the voter, so compare usernames, not objects.
+    const inDebate = debate?.id === activeId
+      && Boolean(debate?.voters?.some((voter) => voter.username === selectedVoter?.username))
+    if (!predictable || !inDebate || !backendOnline) {
       setPredictionLoading(false)
       return undefined
     }
@@ -112,7 +150,7 @@ export default function App() {
       })
       .finally(() => setPredictionLoading(false))
     return () => controller.abort()
-  }, [selectedVoter, activeId, backendOnline, modelVersion])
+  }, [selectedVoter, activeId, debate, backendOnline, modelVersion])
 
   const categories = useMemo(
     () => ['All categories', ...new Set(index.map((item) => item.category).sort())],
@@ -126,8 +164,43 @@ export default function App() {
       const searchable = `${item.title} ${item.participants.map((p) => p.username).join(' ')}`.toLowerCase()
       return inCategory && searchable.includes(normalized)
     })
-    return sortIndex(filtered, sortBy)
-  }, [index, query, category, sortBy])
+    // Uploaded debates stay at the top, whatever the filters.
+    return [...Object.values(uploads).reverse().map(indexEntry), ...sortIndex(filtered, sortBy)]
+  }, [index, query, category, sortBy, uploads])
+
+  async function uploadDebate(file) {
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUploadState({ error: true, message: 'The file is larger than 5 MB.' })
+      return
+    }
+    let payload
+    try {
+      payload = JSON.parse(await file.text())
+    } catch (reason) {
+      setUploadState({ error: true, message: `This is not valid JSON: ${reason.message}` })
+      return
+    }
+    setUploadState({ busy: true })
+    try {
+      const response = await fetch(`${API}/debates/upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        setUploadState({ error: true, ...uploadErrorDetail(body) })
+        return
+      }
+      const uploaded = body.debate
+      setUploads((current) => ({ ...current, [uploaded.id]: uploaded }))
+      setActiveId(uploaded.id)
+      setUploadState({ message: `Loaded “${uploaded.title}” with ${uploaded.summary.total_votes} voters.`, warnings: body.warnings })
+    } catch {
+      setBackendOnline(false)
+      setUploadState({ error: true, message: 'The backend is not reachable. Start it and try again.' })
+    }
+  }
 
   async function saveAnnotation(username, label, note) {
     const next = { ...annotations, [username]: { username, label, note } }
@@ -158,12 +231,12 @@ export default function App() {
       <header className="topbar">
         <div className="brand-mark" aria-hidden="true">D</div>
         <div className="brand-copy">
-          <div className="eyebrow">DS 7400 · Homework 2</div>
+          <div className="eyebrow">DS 7400 · Final project</div>
           <h1>Debate Persuasion Explorer</h1>
         </div>
         <div className="research-question">
           <span>Research lens</span>
-          Can a small neural network predict whether a voter switches stance?
+          Can a neural network predict whether a voter switches stance after a debate?
         </div>
         <div className={`status-pill ${backendOnline ? 'online' : ''}`} title="Annotations always save locally; start the backend for SQLite persistence.">
           <span className="status-dot" />
@@ -180,6 +253,7 @@ export default function App() {
             </div>
             <span className="count-badge" title="All 51 browser debates form the fixed test set">{filteredIndex.length} shown</span>
           </div>
+          <UploadPanel onUpload={uploadDebate} state={uploadState} backendOnline={backendOnline} />
           <label className="field-label" htmlFor="debate-search">Search title or debater</label>
           <div className="search-wrap">
             <span aria-hidden="true">⌕</span>
@@ -224,34 +298,45 @@ export default function App() {
                   </div>
                 </div>
                 <div className="source-stack">
-                  <a
-                    className="source-link"
-                    href={`/data/debates/${debate.id}.json`}
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Open the processed dataset record used by this viewer"
-                  >
-                    Dataset record ↗
-                  </a>
-                  <a
-                    className="dataset-citation"
-                    href="https://doi.org/10.6084/m9.figshare.28326899"
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Figshare page from which the project data files were downloaded"
-                  >
-                    Downloaded from Figshare · record 28326899
-                  </a>
-                  <a
-                    className="original-citation"
-                    href="https://aclanthology.org/P19-1057/"
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Original DDO corpus paper"
-                  >
-                    Original DDO data: Durmus &amp; Cardie
-                  </a>
-                  <small>Collected from Debate.org · 2007–2017</small>
+                  {debate.uploaded ? (
+                    <>
+                      <span className="source-link" title="This debate came from an uploaded file; it is kept in memory until the backend restarts">
+                        Uploaded file
+                      </span>
+                      <small>Kept in memory until the backend restarts</small>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        className="source-link"
+                        href={`/data/debates/${debate.id}.json`}
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Open the processed dataset record used by this viewer"
+                      >
+                        Dataset record ↗
+                      </a>
+                      <a
+                        className="dataset-citation"
+                        href="https://doi.org/10.6084/m9.figshare.28326899"
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Figshare page from which the project data files were downloaded"
+                      >
+                        Downloaded from Figshare · record 28326899
+                      </a>
+                      <a
+                        className="original-citation"
+                        href="https://aclanthology.org/P19-1057/"
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Original DDO corpus paper"
+                      >
+                        Original DDO data: Durmus &amp; Cardie
+                      </a>
+                      <small>Collected from Debate.org · 2007–2017</small>
+                    </>
+                  )}
                 </div>
               </section>
 
@@ -313,6 +398,8 @@ export default function App() {
                 />
               </section>
 
+              <ModelComparison backendOnline={backendOnline} modelVersion={modelVersion} />
+
               <TrainingLab backendOnline={backendOnline} onModelUpdated={() => setModelVersion((value) => value + 1)} />
 
               <RoundViewer key={debate.id} rounds={debate.rounds} participants={debate.participants} />
@@ -323,7 +410,7 @@ export default function App() {
 
       <footer>
         <span>Access: Figshare record 28326899 · Original DDO: Durmus &amp; Cardie</span>
-        <span>PyTorch MLP · 51-debate fixed test set · live training monitor</span>
+        <span>HW2 MLP · HW3 issue attention · HW4 Siamese belief encoder · 51-debate fixed test set</span>
       </footer>
     </div>
   )

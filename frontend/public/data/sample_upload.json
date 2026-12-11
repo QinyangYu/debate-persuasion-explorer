@@ -1,0 +1,307 @@
+{
+ "title": "Giving Murderers the Death Sentence should be illegal",
+ "category": "Politics",
+ "participants": [
+  {
+   "username": "Zealotical",
+   "position": "PRO"
+  },
+  {
+   "username": "dvhoose",
+   "position": "CON"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "arguments": [
+    {
+     "side": "PRO",
+     "text": "I think that the police giving murderers the death sentence should be illegal because by killing them, are the police really any better then the murderers. I think that it is really hypocritical because that's like saying \"You killed a person/people, now we're gonna kill you.\" This would make the police murderers themselves.  \n  \r\nMurder - taking someone's life.  \n  \r\nSource:   http://www.thefreedictionary.com...  \n  \r\nMay not be a good source however, its a source none the less..."
+    },
+    {
+     "side": "CON",
+     "text": "I stand in negation of the topic and believe that murderers should be given the death penalty. I assume by murderer that there is undeniable proof that the person on trial for murder is guilty.  \n  \r\nLook only at the price of housing an inmate (life sentence being the alternative in my mind) and look to the economy today. We don't need extra burdens. It's not that police are above everyone else, it's that the law frowns on murder.  \n  \r\nWith 5 min and 500 char. that's all I've got time for. Vote CON"
+    }
+   ]
+  }
+ ],
+ "voters": [
+  {
+   "username": "philosphical",
+   "before": "CON",
+   "after": "CON"
+  },
+  {
+   "username": "Lightkeeper",
+   "before": "PRO",
+   "after": "PRO"
+  },
+  {
+   "username": "FlashFire",
+   "before": "PRO",
+   "after": "CON"
+  },
+  {
+   "username": "HalakMushareff",
+   "before": "CON",
+   "after": "CON"
+  },
+  {
+   "username": "Zealotical",
+   "before": "PRO",
+   "after": "PRO"
+  },
+  {
+   "username": "rougeagent21",
+   "before": "CON",
+   "after": "CON"
+  },
+  {
+   "username": "sherlockmethod",
+   "before": "PRO",
+   "after": "CON"
+  },
+  {
+   "username": "Lexicaholic",
+   "before": "PRO",
+   "after": "CON"
+  },
+  {
+   "username": "pcmbrown",
+   "before": "PRO",
+   "after": "CON"
+  },
+  {
+   "username": "mongeese",
+   "before": "CON",
+   "after": "CON"
+  }
+ ],
+ "profiles": {
+  "Lexicaholic": {
+   "political_ideology": "Liberal",
+   "religious_ideology": "Agnostic",
+   "elo_ranking": "3,103",
+   "number_of_all_debates": 32,
+   "number_of_voted_debates": 210,
+   "big_issues": {
+    "Medicaid & Medicare": "Und",
+    "Welfare": "Und"
+   }
+  },
+  "mongeese": {
+   "political_ideology": "Libertarian",
+   "religious_ideology": "Christian",
+   "elo_ranking": "2,621",
+   "number_of_all_debates": 244,
+   "number_of_voted_debates": 653,
+   "big_issues": {
+    "Iran-Iraq War": "Und",
+    "Progressive Tax": "Con",
+    "Social Programs": "Con",
+    "Term Limits": "Und",
+    "War in Afghanistan": "Und"
+   }
+  },
+  "Lightkeeper": {
+   "political_ideology": "Not Saying",
+   "religious_ideology": "Not Saying",
+   "elo_ranking": "2,811",
+   "number_of_all_debates": 39,
+   "number_of_voted_debates": 34,
+   "big_issues": {
+    "Abortion": "Con",
+    "Affirmative Action": "Con",
+    "Border Fence": "Con",
+    "Civil Unions": "Und",
+    "Death Penalty": "Con",
+    "Drug Legalization": "Con",
+    "Estate Tax": "Con",
+    "Euthanasia": "Pro"
+   }
+  },
+  "sherlockmethod": {
+   "political_ideology": "Liberal",
+   "religious_ideology": "Not Saying",
+   "elo_ranking": "2,949",
+   "number_of_all_debates": 41,
+   "number_of_voted_debates": 179,
+   "big_issues": {
+    "Abortion": "Pro",
+    "Affirmative Action": "Und",
+    "Border Fence": "Und",
+    "Civil Unions": "Pro",
+    "Death Penalty": "Con",
+    "Drug Legalization": "Und",
+    "Environmental Protection": "Und",
+    "Estate Tax": "Und",
+    "Euthanasia": "Und",
+    "Gay Marriage": "Pro",
+    "Global Warming Exists": "Pro",
+    "Gun Rights": "Und",
+    "Iran-Iraq War": "Con",
+    "Labor Union": "Pro",
+    "Medicaid & Medicare": "Pro",
+    "Medical Marijuana": "Pro",
+    "Minimum Wage": "Pro",
+    "National Health Care": "Pro",
+    "National Retail Sales Tax": "Und",
+    "Progressive Tax": "Pro",
+    "Racial Profiling": "Con",
+    "Smoking Ban": "Pro",
+    "Social Programs": "Pro",
+    "Social Security": "Pro",
+    "Term Limits": "Pro",
+    "United Nations": "Pro",
+    "War in Afghanistan": "Pro",
+    "War on Terror": "Pro",
+    "Welfare": "Pro"
+   }
+  },
+  "dvhoose": {
+   "political_ideology": "Conservative",
+   "religious_ideology": "Agnostic",
+   "elo_ranking": "2,628",
+   "number_of_all_debates": 18,
+   "number_of_voted_debates": 90,
+   "big_issues": {}
+  },
+  "pcmbrown": {
+   "political_ideology": "Libertarian",
+   "religious_ideology": "Buddhist",
+   "elo_ranking": "2,958",
+   "number_of_all_debates": 39,
+   "number_of_voted_debates": 263,
+   "big_issues": {
+    "Abortion": "Pro",
+    "Affirmative Action": "Und",
+    "Border Fence": "Und",
+    "Civil Unions": "Pro",
+    "Death Penalty": "Con",
+    "Drug Legalization": "Pro",
+    "Environmental Protection": "Pro",
+    "Estate Tax": "Und",
+    "Euthanasia": "Pro",
+    "Flat Tax": "Und",
+    "Global Warming Exists": "Pro",
+    "Gun Rights": "Und",
+    "Iran-Iraq War": "Pro",
+    "Labor Union": "Und",
+    "Medicaid & Medicare": "Und",
+    "Medical Marijuana": "Pro",
+    "Minimum Wage": "Und",
+    "National Health Care": "Und",
+    "National Retail Sales Tax": "Und",
+    "Progressive Tax": "Con",
+    "Racial Profiling": "Pro",
+    "Smoking Ban": "Pro",
+    "Social Programs": "Pro",
+    "Social Security": "Und",
+    "Term Limits": "Und",
+    "United Nations": "Pro",
+    "War in Afghanistan": "Pro",
+    "War on Terror": "Pro",
+    "Welfare": "Pro"
+   }
+  },
+  "philosphical": {
+   "political_ideology": "Conservative",
+   "religious_ideology": "Not Saying",
+   "elo_ranking": "1,926",
+   "number_of_all_debates": 31,
+   "number_of_voted_debates": 467,
+   "big_issues": {
+    "Affirmative Action": "Con",
+    "Death Penalty": "Pro",
+    "Drug Legalization": "Con",
+    "Environmental Protection": "Con",
+    "Euthanasia": "Pro",
+    "Gay Marriage": "Con",
+    "Global Warming Exists": "Con",
+    "Gun Rights": "Pro",
+    "Iran-Iraq War": "Pro",
+    "Labor Union": "Con",
+    "Medical Marijuana": "Pro",
+    "Minimum Wage": "Con",
+    "National Health Care": "Con",
+    "Progressive Tax": "Con",
+    "Racial Profiling": "Con",
+    "Smoking Ban": "Con",
+    "Social Security": "Con",
+    "United Nations": "Con",
+    "War in Afghanistan": "Pro",
+    "War on Terror": "Pro"
+   }
+  },
+  "HalakMushareff": {
+   "political_ideology": "Moderate",
+   "religious_ideology": "Other",
+   "elo_ranking": "2,097",
+   "number_of_all_debates": 2,
+   "number_of_voted_debates": 14,
+   "big_issues": {
+    "Abortion": "Und",
+    "Affirmative Action": "Con",
+    "Border Fence": "Pro",
+    "Civil Unions": "Con",
+    "Death Penalty": "Pro",
+    "Drug Legalization": "Pro",
+    "Environmental Protection": "Pro",
+    "Estate Tax": "Con",
+    "Euthanasia": "Und",
+    "Flat Tax": "Und",
+    "Gay Marriage": "Con",
+    "Global Warming Exists": "Con",
+    "Gun Rights": "Pro",
+    "Iran-Iraq War": "Con",
+    "Labor Union": "Und",
+    "Medicaid & Medicare": "Und",
+    "Medical Marijuana": "Pro",
+    "Minimum Wage": "Pro",
+    "National Health Care": "Pro",
+    "National Retail Sales Tax": "Con",
+    "Progressive Tax": "Pro",
+    "Racial Profiling": "Pro",
+    "Smoking Ban": "Pro",
+    "Term Limits": "Und",
+    "United Nations": "Pro",
+    "War in Afghanistan": "Pro",
+    "War on Terror": "Con",
+    "Welfare": "Con"
+   }
+  },
+  "Zealotical": {
+   "political_ideology": "Other",
+   "religious_ideology": "Christian",
+   "elo_ranking": "1,204",
+   "number_of_all_debates": 22,
+   "number_of_voted_debates": 26,
+   "big_issues": {
+    "Abortion": "Con",
+    "Animal Rights": "Pro",
+    "Electoral College": "Con",
+    "Estate Tax": "Con",
+    "Flat Tax": "Con",
+    "Gay Marriage": "Pro",
+    "Global Warming Exists": "Pro",
+    "Gun Rights": "Pro",
+    "Internet Censorship": "Con",
+    "Iran-Iraq War": "Con",
+    "Medicaid & Medicare": "Pro",
+    "Medical Marijuana": "Pro",
+    "National Health Care": "Pro",
+    "Socialism": "Con",
+    "War in Afghanistan": "Con"
+   }
+  },
+  "rougeagent21": {
+   "political_ideology": "Libertarian",
+   "religious_ideology": "Christian",
+   "elo_ranking": "3,413",
+   "number_of_all_debates": 106,
+   "number_of_voted_debates": 592,
+   "big_issues": {}
+  }
+ }
+}

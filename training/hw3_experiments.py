@@ -125,10 +125,14 @@ def _pr_auc_well_covered(model: nn.Module, dataset: TensorDataset, layout: dict[
     return _average_precision(labels[selected].tolist(), scores.tolist())
 
 
-def run(variant: str, seed: int, data: dict[str, Any], config: TrainConfig, output_dir: Path) -> dict[str, Any]:
+def run(
+    variant: str, seed: int, data: dict[str, Any], config: TrainConfig, output_dir: Path, build=None
+) -> dict[str, Any]:
+    """Train one variant with one seed. HW4 passes its own `build(variant, layout, config, seed)`."""
+
     random.seed(seed)
     torch.manual_seed(seed)
-    model = build_model(variant, data["layout"], config)
+    model = build(variant, data["layout"], config, seed) if build else build_model(variant, data["layout"], config)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
     labels = data["train"].tensors[1].tolist()
     counts = Counter(labels)
@@ -186,6 +190,7 @@ def run(variant: str, seed: int, data: dict[str, Any], config: TrainConfig, outp
         "metrics": metrics,
         "validation_pr_auc_voters_25plus_issues": _pr_auc_well_covered(model, data["validation"], data["layout"]),
         "relevance_by_category": relevance,
+        **getattr(model, "record_extras", {}),
         "history": history,
     }
     (output_dir / "runs").mkdir(parents=True, exist_ok=True)

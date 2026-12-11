@@ -1,0 +1,582 @@
+{
+ "seeds": [
+  7400,
+  7401,
+  7402,
+  7403,
+  7404
+ ],
+ "selection_rule": "The primary model has the highest mean validation Switch PR-AUC over five seeds; each exported model is its variant's seed with the highest validation PR-AUC.",
+ "primary": "hw3_global_attention",
+ "variants": [
+  {
+   "key": "hw2_mlp",
+   "label": "HW2 MLP (baseline)",
+   "parameters": 24450,
+   "trainable_parameters": 24450,
+   "in_app": true,
+   "metrics": {
+    "validation_pr_auc": {
+     "mean": 0.2985303392053908,
+     "sd": 0.004110957807882993
+    },
+    "test_pr_auc": {
+     "mean": 0.38618410693727023,
+     "sd": 0.018201288965039905
+    },
+    "test_balanced_accuracy": {
+     "mean": 0.6807271772345301,
+     "sd": 0.012971002146673766
+    },
+    "test_switch_f1": {
+     "mean": 0.33171639892285426,
+     "sd": 0.012062233197883548
+    },
+    "test_switch_precision": {
+     "mean": 0.21193151385434797,
+     "sd": 0.01031118670838934
+    },
+    "test_switch_recall": {
+     "mean": 0.7662337662337663,
+     "sd": 0.038477032109591296
+    }
+   },
+   "paired_validation_vs_hw2": null,
+   "paired_validation_vs_hw3": {
+    "mean": -0.0025366086042982296,
+    "sd": 0.0012252995881829247,
+    "seeds_better": 0,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.00385359713745953,
+     "7401": -0.003482583433159492,
+     "7402": -0.002807859956289127,
+     "7403": -0.0010557142673681685,
+     "7404": -0.0014832882272148296
+    }
+   },
+   "best_epoch": {
+    "mean": 51.2,
+    "sd": 5.167204273105526
+   },
+   "train_loss_epoch60": {
+    "mean": 0.3356992304325104,
+    "sd": 0.0017140218309075667
+   },
+   "validation_loss_epoch60": {
+    "mean": 0.5855388283729553,
+    "sd": 0.013272554262851307
+   },
+   "pretraining_check": null
+  },
+  {
+   "key": "hw3_global_attention",
+   "label": "HW3 global issue attention",
+   "parameters": 24498,
+   "trainable_parameters": 24498,
+   "in_app": true,
+   "metrics": {
+    "validation_pr_auc": {
+     "mean": 0.301066947809689,
+     "sd": 0.00507088643839682
+    },
+    "test_pr_auc": {
+     "mean": 0.3869436814977773,
+     "sd": 0.01914293754591209
+    },
+    "test_balanced_accuracy": {
+     "mean": 0.68457235166794,
+     "sd": 0.013041455696732885
+    },
+    "test_switch_f1": {
+     "mean": 0.3323454129433022,
+     "sd": 0.014075113052950072
+    },
+    "test_switch_precision": {
+     "mean": 0.21066437832508403,
+     "sd": 0.012062426856727497
+    },
+    "test_switch_recall": {
+     "mean": 0.7896103896103897,
+     "sd": 0.02155826770214498
+    }
+   },
+   "paired_validation_vs_hw2": {
+    "mean": 0.0025366086042982296,
+    "sd": 0.0012252995881829247,
+    "seeds_better": 5,
+    "seeds": 5,
+    "per_seed": {
+     "7400": 0.00385359713745953,
+     "7401": 0.003482583433159492,
+     "7402": 0.002807859956289127,
+     "7403": 0.0010557142673681685,
+     "7404": 0.0014832882272148296
+    }
+   },
+   "paired_validation_vs_hw3": null,
+   "best_epoch": {
+    "mean": 53.4,
+    "sd": 5.770615218501403
+   },
+   "train_loss_epoch60": {
+    "mean": 0.3349335491657257,
+    "sd": 0.002155345526897695
+   },
+   "validation_loss_epoch60": {
+    "mean": 0.5834346890449524,
+    "sd": 0.01324498167930075
+   },
+   "pretraining_check": null
+  },
+  {
+   "key": "siamese",
+   "label": "HW4 Siamese belief encoder",
+   "parameters": 26930,
+   "trainable_parameters": 26930,
+   "in_app": false,
+   "metrics": {
+    "validation_pr_auc": {
+     "mean": 0.2852758324610739,
+     "sd": 0.003901612610156794
+    },
+    "test_pr_auc": {
+     "mean": 0.3854130665656032,
+     "sd": 0.017730670252231365
+    },
+    "test_balanced_accuracy": {
+     "mean": 0.6937293099057805,
+     "sd": 0.008710317616464475
+    },
+    "test_switch_f1": {
+     "mean": 0.3590095159366504,
+     "sd": 0.015817125493461724
+    },
+    "test_switch_precision": {
+     "mean": 0.24249982843995152,
+     "sd": 0.02090181320144678
+    },
+    "test_switch_recall": {
+     "mean": 0.7021645021645022,
+     "sd": 0.056642172238255
+    }
+   },
+   "paired_validation_vs_hw2": {
+    "mean": -0.013254506744316875,
+    "sd": 0.003993599795884121,
+    "seeds_better": 0,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.013384564777599306,
+     "7401": -0.01752712884583596,
+     "7402": -0.01677824121072724,
+     "7403": -0.00837140439550943,
+     "7404": -0.010211194491912434
+    }
+   },
+   "paired_validation_vs_hw3": {
+    "mean": -0.015791115348615103,
+    "sd": 0.005025247948264864,
+    "seeds_better": 0,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.017238161915058836,
+     "7401": -0.02100971227899545,
+     "7402": -0.019586101167016368,
+     "7403": -0.009427118662877598,
+     "7404": -0.011694482719127264
+    }
+   },
+   "best_epoch": {
+    "mean": 49.8,
+    "sd": 10.03493896344168
+   },
+   "train_loss_epoch60": {
+    "mean": 0.2803380787372589,
+    "sd": 0.0026871157207590487
+   },
+   "validation_loss_epoch60": {
+    "mean": 0.732699167728424,
+    "sd": 0.03387241372965895
+   },
+   "pretraining_check": null
+  },
+  {
+   "key": "siamese_pretrained",
+   "label": "HW4 Siamese belief encoder + pretraining",
+   "parameters": 26930,
+   "trainable_parameters": 26930,
+   "in_app": false,
+   "metrics": {
+    "validation_pr_auc": {
+     "mean": 0.2804191861718796,
+     "sd": 0.00341492351178837
+    },
+    "test_pr_auc": {
+     "mean": 0.3734927891505726,
+     "sd": 0.01829045088711144
+    },
+    "test_balanced_accuracy": {
+     "mean": 0.6730368283677107,
+     "sd": 0.019038789461201074
+    },
+    "test_switch_f1": {
+     "mean": 0.3234737602093078,
+     "sd": 0.02318695665139713
+    },
+    "test_switch_precision": {
+     "mean": 0.20464058365359244,
+     "sd": 0.02211695796893342
+    },
+    "test_switch_recall": {
+     "mean": 0.7861471861471861,
+     "sd": 0.055150223910618454
+    }
+   },
+   "paired_validation_vs_hw2": {
+    "mean": -0.01811115303351115,
+    "sd": 0.0026656704087823935,
+    "seeds_better": 0,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.016373266346800863,
+     "7401": -0.020154649083616027,
+     "7402": -0.0162758872420935,
+     "7403": -0.015987301293690026,
+     "7404": -0.02176466120135534
+    }
+   },
+   "paired_validation_vs_hw3": {
+    "mean": -0.020647761637809382,
+    "sd": 0.0027980083713088424,
+    "seeds_better": 0,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.020226863484260393,
+     "7401": -0.02363723251677552,
+     "7402": -0.019083747198382628,
+     "7403": -0.017043015561058195,
+     "7404": -0.02324794942857017
+    }
+   },
+   "best_epoch": {
+    "mean": 49.8,
+    "sd": 6.723094525588644
+   },
+   "train_loss_epoch60": {
+    "mean": 0.27338781356811526,
+    "sd": 0.005957134851143497
+   },
+   "validation_loss_epoch60": {
+    "mean": 0.7501642942428589,
+    "sd": 0.016826152519828642
+   },
+   "pretraining_check": {
+    "hidden_stances": 3525,
+    "encoder_accuracy": 0.7721985578536987,
+    "majority_accuracy": 0.6570212841033936
+   }
+  },
+  {
+   "key": "siamese_frozen",
+   "label": "HW4 Siamese belief encoder (pretrained, frozen)",
+   "parameters": 26930,
+   "trainable_parameters": 24834,
+   "in_app": true,
+   "metrics": {
+    "validation_pr_auc": {
+     "mean": 0.294289901939718,
+     "sd": 0.004884531727839328
+    },
+    "test_pr_auc": {
+     "mean": 0.3739938387162126,
+     "sd": 0.015169402731281343
+    },
+    "test_balanced_accuracy": {
+     "mean": 0.6786151960784313,
+     "sd": 0.009987556043926694
+    },
+    "test_switch_f1": {
+     "mean": 0.3248878624369111,
+     "sd": 0.009312149855362172
+    },
+    "test_switch_precision": {
+     "mean": 0.20390840059755294,
+     "sd": 0.007587195417246397
+    },
+    "test_switch_recall": {
+     "mean": 0.8,
+     "sd": 0.017690750425716512
+    }
+   },
+   "paired_validation_vs_hw2": {
+    "mean": -0.00424043726567278,
+    "sd": 0.005326356366072681,
+    "seeds_better": 1,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.0033838874706074162,
+     "7401": -0.0065515744904579565,
+     "7402": 0.0028403521889743266,
+     "7403": -0.0025015825546749193,
+     "7404": -0.011605494001597938
+    }
+   },
+   "paired_validation_vs_hw3": {
+    "mean": -0.00677704586997101,
+    "sd": 0.005181587395003407,
+    "seeds_better": 1,
+    "seeds": 5,
+    "per_seed": {
+     "7400": -0.007237484608066946,
+     "7401": -0.010034157923617448,
+     "7402": 3.249223268519952e-05,
+     "7403": -0.003557296822043088,
+     "7404": -0.013088782228812768
+    }
+   },
+   "best_epoch": {
+    "mean": 52,
+    "sd": 4.743416490252569
+   },
+   "train_loss_epoch60": {
+    "mean": 0.32949132919311525,
+    "sd": 0.006795413850442223
+   },
+   "validation_loss_epoch60": {
+    "mean": 0.588821530342102,
+    "sd": 0.0029557404451434795
+   },
+   "pretraining_check": {
+    "hidden_stances": 3525,
+    "encoder_accuracy": 0.7721985578536987,
+    "majority_accuracy": 0.6570212841033936
+   }
+  }
+ ],
+ "coverage": {
+  "groups": {
+   "0 issues": {
+    "pairs": 2571,
+    "switchers": 199,
+    "switch_rate": 0.0774017870426178
+   },
+   "1\u201324 issues": {
+    "pairs": 2701,
+    "switchers": 218,
+    "switch_rate": 0.08071085065603256
+   },
+   "25\u201348 issues": {
+    "pairs": 4224,
+    "switchers": 195,
+    "switch_rate": 0.046164773404598236
+   }
+  },
+  "pr_auc": {
+   "hw2_mlp": {
+    "0 issues": {
+     "mean": 0.21519998503326646,
+     "sd": 0.009805071176826106
+    },
+    "1\u201324 issues": {
+     "mean": 0.39007903307105424,
+     "sd": 0.0037716937343918754
+    },
+    "25\u201348 issues": {
+     "mean": 0.2723061840196051,
+     "sd": 0.005272013353329076
+    }
+   },
+   "hw3_global_attention": {
+    "0 issues": {
+     "mean": 0.2155654353624582,
+     "sd": 0.008901038501821881
+    },
+    "1\u201324 issues": {
+     "mean": 0.390575612983252,
+     "sd": 0.0043836834300573346
+    },
+    "25\u201348 issues": {
+     "mean": 0.27860484795708795,
+     "sd": 0.006858281589829427
+    }
+   },
+   "siamese": {
+    "0 issues": {
+     "mean": 0.21292608694612475,
+     "sd": 0.00608043655332684
+    },
+    "1\u201324 issues": {
+     "mean": 0.36535485513460236,
+     "sd": 0.005909593255748858
+    },
+    "25\u201348 issues": {
+     "mean": 0.26798123726044193,
+     "sd": 0.00784096367024879
+    }
+   },
+   "siamese_pretrained": {
+    "0 issues": {
+     "mean": 0.21728588564575504,
+     "sd": 0.006238109978553065
+    },
+    "1\u201324 issues": {
+     "mean": 0.3512877112649227,
+     "sd": 0.019429426314725017
+    },
+    "25\u201348 issues": {
+     "mean": 0.27137968320179817,
+     "sd": 0.013221206861748682
+    }
+   },
+   "siamese_frozen": {
+    "0 issues": {
+     "mean": 0.2117812128928516,
+     "sd": 0.008221039517116103
+    },
+    "1\u201324 issues": {
+     "mean": 0.3851664431994893,
+     "sd": 0.009818251888054949
+    },
+    "25\u201348 issues": {
+     "mean": 0.2688546887281579,
+     "sd": 0.0071442772300634805
+    }
+   }
+  }
+ },
+ "examples": [
+  {
+   "kind": "Correct switch (most confident)",
+   "debate_id": "dd682ee0858599",
+   "title": "Giving Murderers the Death Sentence should be illegal",
+   "username": "pcmbrown",
+   "observed_transition": "PRO -> CON",
+   "probabilities": {
+    "HW2 MLP (baseline)": 0.996,
+    "HW3 global issue attention": 0.997,
+    "HW4 Siamese belief encoder (pretrained, frozen)": 0.998
+   },
+   "voter_issues_answered": 17,
+   "relative_dissonance": null,
+   "learned_beliefs": {
+    "similarity_same": 0.47867435216903687,
+    "similarity_opposing": 0.0,
+    "learned_relative_dissonance": -0.47867435216903687
+   }
+  },
+  {
+   "kind": "Correct stay (most confident)",
+   "debate_id": "944fc88009a615",
+   "title": "Obama will not be our next President",
+   "username": "s0m31john",
+   "observed_transition": "CON -> CON",
+   "probabilities": {
+    "HW2 MLP (baseline)": 0.005,
+    "HW3 global issue attention": 0.003,
+    "HW4 Siamese belief encoder (pretrained, frozen)": 0.02
+   },
+   "voter_issues_answered": 26,
+   "relative_dissonance": null,
+   "learned_beliefs": {
+    "similarity_same": 0.0712776631116867,
+    "similarity_opposing": 0.0,
+    "learned_relative_dissonance": -0.0712776631116867
+   }
+  },
+  {
+   "kind": "Missed switcher (most confident)",
+   "debate_id": "12686b10b02c1b",
+   "title": "Gay Marraige Should Be Allowed.",
+   "username": "jat93",
+   "observed_transition": "CON -> PRO",
+   "probabilities": {
+    "HW2 MLP (baseline)": 0.028,
+    "HW3 global issue attention": 0.012,
+    "HW4 Siamese belief encoder (pretrained, frozen)": 0.021
+   },
+   "voter_issues_answered": 23,
+   "relative_dissonance": -1.5652173913043477,
+   "learned_beliefs": {
+    "similarity_same": 0.6698253750801086,
+    "similarity_opposing": 0.1168350949883461,
+    "learned_relative_dissonance": -0.5529902577400208
+   }
+  },
+  {
+   "kind": "False alarm (most confident)",
+   "debate_id": "84b898d5eec006",
+   "title": "George Bush Was a Good President",
+   "username": "pcmbrown",
+   "observed_transition": "CON -> CON",
+   "probabilities": {
+    "HW2 MLP (baseline)": 0.967,
+    "HW3 global issue attention": 0.981,
+    "HW4 Siamese belief encoder (pretrained, frozen)": 0.979
+   },
+   "voter_issues_answered": 17,
+   "relative_dissonance": null,
+   "learned_beliefs": {
+    "similarity_same": 0.0,
+    "similarity_opposing": -0.22875067591667175,
+    "learned_relative_dissonance": -0.22875067591667175
+   }
+  },
+  {
+   "kind": "Largest HW2\u2013HW4 disagreement",
+   "debate_id": "2cc4f3477030d0",
+   "title": "Late term abortion is morally correct in every situation",
+   "username": "cstidham",
+   "observed_transition": "PRO -> PRO",
+   "probabilities": {
+    "HW2 MLP (baseline)": 0.754,
+    "HW3 global issue attention": 0.686,
+    "HW4 Siamese belief encoder (pretrained, frozen)": 0.221
+   },
+   "voter_issues_answered": 38,
+   "relative_dissonance": null,
+   "learned_beliefs": {
+    "similarity_same": -0.19319334626197815,
+    "similarity_opposing": 0.0,
+    "learned_relative_dissonance": 0.19319334626197815
+   }
+  }
+ ],
+ "voter_propensity": {
+  "voters_with_3_or_more_pairs": 174,
+  "their_pairs": 753,
+  "observed_between_voter_share": 0.389,
+  "voters_with_both_outcomes": 88,
+  "within_voter_comparisons": 313,
+  "models": {
+   "hw2_mlp": {
+    "label": "HW2 MLP (baseline)",
+    "between_voter_share": 0.621,
+    "roc_auc": 0.76,
+    "within_voter_roc_auc": 0.738
+   },
+   "hw3_global_attention": {
+    "label": "HW3 global issue attention",
+    "between_voter_share": 0.636,
+    "roc_auc": 0.764,
+    "within_voter_roc_auc": 0.741
+   },
+   "siamese_belief": {
+    "label": "HW4 Siamese belief encoder (pretrained, frozen)",
+    "between_voter_share": 0.65,
+    "roc_auc": 0.775,
+    "within_voter_roc_auc": 0.719
+   }
+  },
+  "false_alarm_voter": {
+   "username": "pcmbrown",
+   "test_pairs": 10,
+   "predicted_switch": 10,
+   "observed_switch": 6,
+   "primary_probability_range": [
+    0.865,
+    0.997
+   ]
+  }
+ }
+}

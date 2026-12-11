@@ -6,12 +6,15 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from typing import Any
+
+from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.model_service import ModelService
 from backend.training_service import TrainingService
+from backend.upload import UploadError, normalize_debate
 from training.train import TrainConfig
 
 
@@ -73,10 +76,11 @@ def initialize_database() -> None:
 app = FastAPI(
     title="Debate Persuasion Explorer API",
     description=(
-        "Backend for Debate Persuasion Explorer: PyTorch MLP Switch/Stay prediction, "
-        "interactive training with a live monitor, and SQLite storage for voter annotations."
+        "Backend for Debate Persuasion Explorer: Switch/Stay prediction with the HW2 MLP, the HW3 "
+        "issue-attention model, and the HW4 Siamese belief encoder side by side; debate upload; "
+        "interactive training with a live monitor; and SQLite storage for voter annotations."
     ),
-    version="2.0.0",
+    version="4.0.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -120,6 +124,20 @@ def predict(payload: PredictionInput) -> dict:
         raise HTTPException(status_code=422, detail=str(error)) from error
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
+
+
+@app.post("/api/debates/upload")
+def upload_debate(payload: Any = Body(...)) -> dict:
+    """Validate an uploaded debate (format: backend/upload.py) and keep it for predictions."""
+
+    try:
+        debate, warnings = normalize_debate(payload, model_service.known_categories())
+    except UploadError as error:
+        raise HTTPException(
+            status_code=422, detail={"message": "The file is not a valid debate.", "problems": error.problems}
+        ) from error
+    model_service.add_upload(debate)
+    return {"debate": debate, "warnings": warnings}
 
 
 @app.get("/api/training/status")

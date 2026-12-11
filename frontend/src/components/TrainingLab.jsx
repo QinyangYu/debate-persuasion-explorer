@@ -167,7 +167,7 @@ export default function TrainingLab({ backendOnline, onModelUpdated }) {
     <section className="training-lab panel">
       <div className="training-heading">
         <div>
-          <span className="step-label">04</span>
+          <span className="step-label">05</span>
           <div><h2>Neural network training lab</h2><p>Train the PyTorch MLP with interactive training and live monitor.</p></div>
         </div>
       </div>

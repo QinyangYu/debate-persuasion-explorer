@@ -31,3 +31,7 @@ backend/model/test_embeddings.json
 
 # HW3 model weights (regenerate with python -m training.hw3_experiments)
 outputs/hw3/models/
+
+# HW4 per-seed weights and logs (regenerate with python -m training.hw4_experiments)
+outputs/hw4/models/
+outputs/hw4/logs/
